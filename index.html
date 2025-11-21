@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nayan Devaliya — Portfolio Card</title>
+
+  <!-- Simple, modern styling -->
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: linear-gradient(180deg, #071025 0%, #071122 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:100%;
+      max-width:920px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap: 22px;
+      padding: 28px;
+      align-items:center;
+      border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    /* avatar column */
+    .left {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      padding: 8px;
+    }
+
+    .avatar {
+      width:180px;
+      height:180px;
+      border-radius:18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      border: 1px solid var(--glass);
+      box-shadow: 0 6px 20px rgba(2,6,23,0.45);
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .name {
+      text-align:center;
+    }
+    .name h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.2px;
+    }
+    .name p {
+      margin:4px 0 0;
+      color: var(--muted);
+      font-size:0.92rem;
+    }
+
+    .linkedin-btn {
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      background: linear-gradient(90deg, rgba(110,231,183,0.08), rgba(110,231,183,0.04));
+      border:1px solid rgba(110,231,183,0.12);
+      color:var(--accent);
+      font-weight:600;
+      font-size:0.95rem;
+    }
+
+    /* right column */
+    .right {
+      padding:8px 4px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .headline{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start;
+    }
+
+    .headline .title {
+      margin:0;
+      font-size:1.05rem;
+    }
+    .headline .meta {
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    .about {
+      color: #cfe6ff;
+      line-height:1.45;
+      font-size:0.97rem;
+    }
+
+    .chips {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .chip {
+      padding:8px 10px;
+      border-radius:999px;
+      background:var(--glass-2);
+      color:var(--muted);
+      font-size:0.86rem;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .actions {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      padding:10px 14px;
+      border-radius:10px;
+      border: none;
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+      color: #032024;
+      box-shadow: 0 6px 18px rgba(6, 182, 170, 0.12);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .contact {
+      display:flex;
+      gap:18px;
+      align-items:center;
+      color:var(--muted);
+      font-size:0.92rem;
+      flex-wrap:wrap;
+    }
+
+    .contact a {
+      color:var(--muted);
+      text-decoration:none;
+    }
+
+    footer.small {
+      margin-top:6px;
+      color:var(--muted);
+      font-size:0.82rem;
+    }
+
+    /* responsive */
+    @media (max-width:840px){
+      .card{
+        grid-template-columns: 1fr;
+        padding:20px;
+      }
+      .avatar{ width:140px; height:140px; border-radius:12px; }
+      .left{ order:0; flex-direction:row; justify-content:space-between; gap:12px; }
+      .right{ order:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="region" aria-label="Portfolio card for Nayan Devaliya">
+      <div class="left">
+        <!-- Replace the image src with a real avatar (jpg/png). If you want to use an SVG avatar, paste it here. -->
+        <div class="avatar" aria-hidden="true">
+          <!-- Placeholder SVG avatar -->
+          <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#0ea5a4"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="200" rx="16" fill="url(#g)"/>
+            <g transform="translate(30,30)" fill="#04232a">
+              <circle cx="70" cy="50" r="28" opacity="0.09"></circle>
+              <rect x="20" y="104" width="100" height="40" rx="8" opacity="0.09"></rect>
+            </g>
+          </svg>
+        </div>
+
+        <div class="name" style="max-width:200px;">
+          <h1> Nayan Devaliya </h1>
+          <p>Software Engineer • Web Developer</p>
+        </div>
+
+        <a class="linkedin-btn" href="https://www.linkedin.com/in/nayan-devaliya-3503b4338" target="_blank" rel="noopener noreferrer">
+          <!-- simple linked in icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="opacity:0.95">
+            <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-9.5 7.5H7V18h2.5V10.5zM8 8.75a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zM17 18V13.5c0-2.2-1.2-3-2.5-3s-1.7.9-1.95 1.5V18H11V10.5H13.4v1.05c.44-.83 1.34-1.55 2.6-1.55C17 10 17 12.4 17 13.5V18z"></path>
+          </svg>
+          View LinkedIn
+        </a>
+      </div>
+
+      <div class="right">
+        <header class="headline" aria-hidden="false">
+          <div>
+            <h2 class="title">Full-stack Web Developer</h2>
+            <div class="meta">Building fast, accessible web apps. Interested in React, Node.js & Cloud.</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700; color:var(--accent);">Open to work</div>
+            <div class="small" style="color:var(--muted); margin-top:6px;">Location: Ahmedabad, India</div>
+          </div>
+        </header>
+
+        <p class="about">
+          Hi — I'm Nayan. I build frontend and backend solutions, focusing on performance and clean UX.
+          This is a compact portfolio card you can embed on a personal site or use as a component. Replace this paragraph with a one-line bio or summary of your expertise.
+        </p>
+
+        <div>
+          <strong style="display:block; margin-bottom:8px; color:var(--muted)">Skills</strong>
+          <div class="chips" aria-label="Skills">
+            <span class="chip">JavaScript</span>
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">HTML & CSS</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">Git</span>
+          </div>
+        </div>
+
+        <div class="actions" aria-hidden="false">
+          <a class="btn btn-primary" href="#" onclick="downloadCV(event)">
+            <!-- download icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3v10l4-4 1.4 1.4L12 17.8 6.6 10.4 8 9l4 4V3h0zM5 20h14v2H5z"/>
+            </svg>
+            Download CV
+          </a>
+
+          <a class="btn btn-outline" href="mailto:replace@example.com">
+            <!-- mail icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/>
+            </svg>
+            Email
+          </a>
+
+          <a class="btn btn-outline" href="tel:+911234567890">
+            <!-- phone icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.62 10.79a15.091 15.091 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57.13.36.05.77-.24 1.01l-2.2 2.21z"/>
+            </svg>
+            Call
+          </a>
+        </div>
+
+        <div class="contact" aria-hidden="false" style="margin-top:6px;">
+          <div>📍 Ahmedabad, India</div>
+          <div>✉️ <a href="mailto:replace@example.com">replace@example.com</a></div>
+          <div>🔗 <a href="https://www.linkedin.com/in/nayan-devaliya-3503b4338" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        </div>
+
+        <footer class="small" style="margin-top:10px;">
+          Tip: Replace placeholder avatar with your LinkedIn photo or a real headshot. Update skills and bio to match your profile.
+        </footer>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    // Small helper: download a simple one-page CV PDF (generated client-side as text file)
+    // Replace with a real PDF file link or server endpoint in production.
+    function downloadCV(e){
+      e.preventDefault();
+      const name = "Nayan_Devaliya_CV.txt"; // change to .pdf and actual URL if available
+      const text = [
+        "Nayan Devaliya",
+        "Full-stack Web Developer",
+        "",
+        "Bio: Replace with your real summary.",
+        "",
+        "Skills: JavaScript, React, Node.js, HTML, CSS, REST",
+        "",
+        "Contact: replace@example.com"
+      ].join("\\n");
+
+      // create a blob and trigger download
+      const blob = new Blob([text], {type: "text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 200);
+    }
+  </script>
+</body>
+</html>
